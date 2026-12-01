@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://o5cgnk0nf1yg"]
+
+[ext_resource type="Script" uid="uid://dfc0pqve5fh03" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="AudioStream" uid="uid://j01t57cdygpf" path="res://Ash Astral - Become Astral.wav" id="2_1bvp3"]
+[ext_resource type="Script" uid="uid://c8xqnr0wftly7" path="res://conductor.gd" id="2_h2yge"]
+
+[node name="Main" type="Node2D" unique_id=2109480794]
+script = ExtResource("1_h2yge")
+
+[node name="Conductor" type="AudioStreamPlayer" parent="." unique_id=950296030]
+stream = ExtResource("2_1bvp3")
+autoplay = true
+script = ExtResource("2_h2yge")
