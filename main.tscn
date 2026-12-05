@@ -3,6 +3,22 @@
 [ext_resource type="Script" uid="uid://dfc0pqve5fh03" path="res://main.gd" id="1_h2yge"]
 [ext_resource type="AudioStream" uid="uid://j01t57cdygpf" path="res://Ash Astral - Become Astral.wav" id="2_1bvp3"]
 [ext_resource type="Script" uid="uid://c8xqnr0wftly7" path="res://conductor.gd" id="2_h2yge"]
+[ext_resource type="Texture2D" uid="uid://csxrc55smubnb" path="res://celestialcube-frame1.png" id="4_lquwl"]
+[ext_resource type="Script" uid="uid://dhhu4lbr6e0l8" path="res://cube.gd" id="5_7mycd"]
+
+[sub_resource type="GDScript" id="GDScript_272bh"]
+script/source = "extends Button
+
+@onready var conductor = get_node(\"../../Conductor\")
+
+func _ready():
+	conductor.stop()
+	pressed.connect(start_game)
+
+func start_game():
+	conductor.play()
+	hide()
+"
 
 [node name="Main" type="Node2D" unique_id=2109480794]
 script = ExtResource("1_h2yge")
@@ -11,3 +27,25 @@ script = ExtResource("1_h2yge")
 stream = ExtResource("2_1bvp3")
 autoplay = true
 script = ExtResource("2_h2yge")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1908669063]
+
+[node name="PlayButton" type="Button" parent="CanvasLayer" unique_id=611326659]
+offset_left = 514.0
+offset_top = 269.0
+offset_right = 770.0
+offset_bottom = 428.0
+theme_override_colors/font_color = Color(0.85882354, 0.7490196, 0.94509804, 1)
+theme_override_colors/font_pressed_color = Color(0.533354, 0.39614183, 0.81303215, 1)
+theme_override_colors/font_hover_color = Color(0.8526202, 0.7010798, 0.9376135, 1)
+theme_override_colors/icon_pressed_color = Color(0.5997741, 0.81867427, 0.9451359, 1)
+theme_override_colors/icon_hover_color = Color(0.65882355, 0.67058825, 0.9607843, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0.65799516, 0.78030694, 0.9595278, 1)
+text = "SHRED!"
+script = SubResource("GDScript_272bh")
+
+[node name="Cube" type="Sprite2D" parent="." unique_id=908133961]
+position = Vector2(800, 350)
+scale = Vector2(4.82, 4.82)
+texture = ExtResource("4_lquwl")
+script = ExtResource("5_7mycd")
